@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/Commensys.png" width="220" alt="Commensys Logo" />
+  <img src="assets/commensys_stack_banner.png" width="840" alt="Commensys and Technology Stack" />
 
   # Commensys
 
