@@ -10,6 +10,6 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
-    "lighthouse": "^12.6.0"
+    "lighthouse": "^13.7.0"
   }
 }
