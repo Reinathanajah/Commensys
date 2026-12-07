@@ -9,7 +9,7 @@
     "test:e2e:headed": "playwright test --headed"
   },
   "devDependencies": {
-    "@playwright/test": "^1.52.0",
+    "@playwright/test": "^1.65.2",
     "lighthouse": "^12.6.0"
   }
 }
