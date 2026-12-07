@@ -1,0 +1,93 @@
+import java.util.Properties
+
+// Configure the Flutter Android host, universal Generic Android ABIs, and release digital signing.
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def keystoreProps = new Properties()
+def keyPropsFile = rootProject.file("key.properties")
+if (keyPropsFile.exists()) {
+    keyPropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+def resolveSigningProp = { String envKey, String propKey ->
+    return System.getenv(envKey) ?: keystoreProps.getProperty(propKey) ?: findProperty(envKey)
+}
+
+def releaseStorePath = resolveSigningProp("COMMENCYS_KEYSTORE_PATH", "storeFile")
+def releaseStorePass = resolveSigningProp("COMMENCYS_KEYSTORE_PASSWORD", "storePassword")
+def releaseKeyAlias = resolveSigningProp("COMMENCYS_KEY_ALIAS", "keyAlias")
+def releaseKeyPass = resolveSigningProp("COMMENCYS_KEY_PASSWORD", "keyPassword")
+def hasReleaseSigning = releaseStorePath && releaseStorePass && releaseKeyAlias && releaseKeyPass
+
+android {
+    namespace = "com.commencys.app"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        applicationId = "com.commencys.app"
+        minSdk = Math.max(flutter.minSdkVersion, 24)
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        multiDexEnabled = true
+
+        // Universal ABI coverage for Generic Android phones (Xiaomi/Samsung/Pixel) and x86_64 emulators.
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a", "x86_64"
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                def ksFile = new File(releaseStorePath.toString())
+                storeFile ksFile.isAbsolute() ? ksFile : rootProject.file(releaseStorePath.toString())
+                storePassword releaseStorePass
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPass
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+                enableV4Signing = true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            shrinkResources = false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.release
+            }
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"
+}
+
+flutter {
+    source = "../.."
+}

@@ -1,0 +1,34 @@
+// Read the machine-local Flutter SDK path from android/local.properties.
+// FLUTTER_ROOT remains a fallback for developers who configure it manually.
+pluginManagement {
+    def flutterSdkPath = {
+        def properties = new Properties()
+        def localProps = file("local.properties")
+        if (localProps.exists()) {
+            localProps.withInputStream { properties.load(it) }
+        }
+        def flutterSdkPath = properties.getProperty("flutter.sdk")
+        if (flutterSdkPath == null) {
+            flutterSdkPath = System.getenv("FLUTTER_ROOT")
+        }
+        assert flutterSdkPath != null, "flutter.sdk not set in local.properties or FLUTTER_ROOT"
+        return flutterSdkPath
+    }()
+
+    includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+// Pin Android and Kotlin Gradle plugins so team builds use the same tool versions.
+plugins {
+    id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+    id "com.android.application" version "8.13.0" apply false
+    id "org.jetbrains.kotlin.android" version "2.2.20" apply false
+}
+
+include ":app"

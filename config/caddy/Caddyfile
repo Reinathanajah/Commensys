@@ -1,0 +1,45 @@
+# Caddyfile Reverse Proxy for Commensys Emergency Platform
+# Features Automatic HTTPS with Let's Encrypt and zero-config WebSocket streaming
+
+api.commensys.my.id {
+    # Logging
+    log {
+        output file /var/log/caddy/commensys.log
+    }
+
+    # Incident photo/audio JSON uploads (max 25MB)
+    request_body {
+        max_size 25MB
+    }
+
+    # Gzip / Zstandard compression
+    encode gzip zstd
+
+    # Block public exposure of loopback-only Admin CAD Console (:1880 only; Zero Static HTML)
+    @blocked_api_root {
+        host api.commensys.my.id
+        path /
+    }
+    respond @blocked_api_root 403
+
+    @blocked_cad_surface {
+        path /admin /admin/* /app.js /src/cad/* *.html
+    }
+    respond @blocked_cad_surface 403
+
+    # Reverse proxy to FastAPI (Caddy preserves Host and handles WebSocket upgrade natively)
+    reverse_proxy 127.0.0.1:8000 {
+        header_up CF-Connecting-IP {http.request.header.CF-Connecting-IP}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-CSRF-Token {http.request.header.X-CSRF-Token}
+        header_up X-JIT-Token {http.request.header.X-JIT-Token}
+        header_up X-Client-Fingerprint {http.request.header.X-Client-Fingerprint}
+
+        # Keep WebSocket connection alive for CAD and Volunteer Glance alerts
+        transport http {
+            read_buffer 4096
+            keepalive 300s
+        }
+    }
+}

@@ -1,0 +1,144 @@
+name: Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: security-audit-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  sast_secrets_deps:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPYCACHEPREFIX: ${{ github.workspace }}/.pycache/bytecode
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.lock
+      - run: |
+          pip install -r backend/requirements-dev.lock bandit ruff pip-audit
+      - name: Run Bandit SAST scan
+        run: bandit -r backend/app backend/scripts -ll -q
+      - name: Run Ruff security lint rules
+        run: ruff check backend/app backend/scripts --select S --ignore S101
+      - name: Audit Python dependencies (pinned lockfile)
+        run: pip-audit -r backend/requirements.lock --progress-spinner off
+      - name: Audit Node browser E2E dependencies (tools/ stays zero-dep)
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("tools/package.json", "utf8"));
+            if (Object.keys(pkg.dependencies || {}).length !== 0) {
+              throw new Error("tools/package.json must remain dependency-free.");
+            }
+          '
+          if [ -f test/Test_E2E_Browser/package-lock.json ]; then
+            npm --prefix test/Test_E2E_Browser audit --omit=dev --audit-level=high
+          fi
+
+  security_external_suite:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPYCACHEPREFIX: ${{ github.workspace }}/.pycache/bytecode
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.lock
+      - run: pip install -r backend/requirements-dev.lock
+      - run: python -B backend/scripts/clean_pycache.py
+      - run: python -B -m pytest -q test/Test_Security_External test/Test_Resilience_Ops
+
+  dast_ephemeral_scan:
+    needs: sast_secrets_deps
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPYCACHEPREFIX: ${{ github.workspace }}/.pycache/bytecode
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.lock
+      - run: pip install -r backend/requirements-dev.lock schemathesis
+      - name: Run Schemathesis DAST against isolated production-hardened FastAPI instance
+        run: |
+          export APP_ENV=production
+          export STATE_BACKEND=sqlite
+          export STATE_PATH=/tmp/commensys_dast.sqlite3
+          export MEDIA_DIR=/tmp/commensys_dast_media
+          export SERVE_PUBLIC_WEB=false
+          export SERVE_DOCS_ON_PUBLIC=false
+          export OTP_DEV_HINT_ENABLED=false
+          export AUTH_JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          export ADMIN_CREDENTIAL_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(36))')"
+          export TRUSTED_PROXIES="127.0.0.1,::1,localhost"
+          python -c 'from backend.app.main import app; import json; open("/tmp/openapi.json", "w").write(json.dumps(app.openapi()))'
+          uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --log-level warning &
+          UV_PID=$!
+          trap 'kill "$UV_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/health >/dev/null && break
+            sleep 1
+          done
+          schemathesis run /tmp/openapi.json \
+            --url http://127.0.0.1:8000 \
+            --checks not_a_server_error \
+            --max-examples 15
+      - name: Build production Dockerfile & verify closed public surface
+        run: |
+          JWT_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          ADM_SECRET="$(python -c 'import secrets; print(secrets.token_urlsafe(36))')"
+          docker build -t commensys-api:ci-audit .
+          trap 'docker rm -f commensys-audit-target >/dev/null 2>&1 || true' EXIT
+          docker run -d --name commensys-audit-target -p 127.0.0.1:8088:8000 \
+            -e APP_ENV=production \
+            -e STATE_BACKEND=sqlite \
+            -e SERVE_PUBLIC_WEB=false \
+            -e SERVE_DOCS_ON_PUBLIC=false \
+            -e OTP_DEV_HINT_ENABLED=false \
+            -e AUTH_JWT_SECRET="$JWT_SECRET" \
+            -e ADMIN_CREDENTIAL_SECRET="$ADM_SECRET" \
+            -e TRUSTED_PROXIES="127.0.0.1,::1,localhost" \
+            commensys-api:ci-audit
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8088/health >/dev/null && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8088/health | grep -q '"ok"'
+          for path in /docs /redoc /openapi.json /admin /cad.html; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8088${path}")"
+            echo "GET ${path} -> HTTP ${code}"
+            if [ "$code" != "401" ] && [ "$code" != "403" ] && [ "$code" != "404" ]; then
+              echo "ERROR: Closed production path ${path} exposed with HTTP ${code}"
+              exit 1
+            fi
+          done
+      - name: Run OWASP ZAP baseline scan (when target image is available)
+        if: vars.ZAP_TARGET_URL != ''
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: ${{ vars.ZAP_TARGET_URL }}
+          allow_issue_writing: false

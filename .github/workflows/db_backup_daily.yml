@@ -1,0 +1,58 @@
+name: Daily Encrypted PostgreSQL Backup to R2
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup-daily
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPYCACHEPREFIX: ${{ github.workspace }}/.pycache/bytecode
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_R2_ENDPOINT_URL: ${{ secrets.BACKUP_R2_ENDPOINT_URL }}
+      BACKUP_R2_BUCKET: ${{ secrets.BACKUP_R2_BUCKET }}
+      BACKUP_R2_ACCESS_KEY_ID: ${{ secrets.BACKUP_R2_ACCESS_KEY_ID }}
+      BACKUP_R2_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_R2_SECRET_ACCESS_KEY }}
+      BACKUP_AGE_PUBLIC_KEY: ${{ secrets.BACKUP_AGE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+
+      - name: Install PostgreSQL 16 client & age encryption CLI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client age
+
+      - name: Install backend Python dependencies
+        run: pip install -r backend/requirements.lock
+
+      - name: Run encrypted pg_dump backup and upload to R2 (30-day retention)
+        run: |
+          python -B backend/scripts/ops/backup_postgres_r2.py --retention-days 30 > /tmp/backup_report.json
+          python -B -c '
+          import json
+          r = json.load(open("/tmp/backup_report.json", encoding="utf-8"))
+          m = r["manifest"]
+          print(f"### Daily PostgreSQL Encrypted Backup Report\n")
+          print(f"- **Status:** `{r[\"ok\"]}`")
+          print(f"- **Backup Key:** `{m[\"backup_key\"]}`")
+          print(f"- **Encrypted Bytes:** `{m[\"backup_bytes\"]}`")
+          print(f"- **Tombstones Archived:** `{m[\"tombstone_count\"]}`")
+          print(f"- **Pruned Expired Objects:** `{len(r.get(\"pruned_keys\", []))}`")
+          print(f"- **Redis Policy:** `cache_only_not_backed_up`")
+          ' >> "$GITHUB_STEP_SUMMARY"
+

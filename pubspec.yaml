@@ -1,0 +1,48 @@
+name: commencys
+description: Commencys — community emergency response platform (Flutter + FastAPI).
+publish_to: 'none'
+version: 1.1.0+2
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+workspace:
+  - dummy
+
+dependencies:
+  flutter:
+    sdk: flutter
+  commensys_dummy:
+    path: dummy
+  # Map rendering and coordinate values for the report map/location-picker boundary.
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.0
+  # Device coordinates; manual point selection remains a separate fallback.
+  geolocator: ^12.0.0
+  # Real-time WebSocket transport for live alerts, CAD telemetry, and call signaling.
+  web_socket_channel: ^3.0.1
+  # REST transport for the Flutter reporter and post-acceptance route view.
+  http: ^1.2.0
+  # Localized date/time formatting when report timestamps are rendered.
+  intl: ^0.19.0
+  # Platform secure storage seam for short-lived identity tokens and refresh state.
+  flutter_secure_storage: ^11.2.0
+  image_picker: ^1.1.2
+  record: 6.1.2
+  cross_file: ^0.3.4+2
+  audioplayers: ^6.8.1
+  shared_preferences: ^2.5.6
+  animations: ^2.2.0
+
+# Test and lint packages for the Flutter client unit, widget, and integration suites.
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+  shaders:
+    - assets/shaders/ink_splash_intro.frag

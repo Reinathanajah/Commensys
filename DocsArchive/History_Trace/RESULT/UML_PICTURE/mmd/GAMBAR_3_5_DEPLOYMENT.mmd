@@ -1,0 +1,75 @@
+flowchart TB
+    subgraph ClientReporter["«device» Reporter Android Device"]
+        subgraph ART_Reporter["«execution environment» Android OS / ART"]
+            Widget_Reporter["«artifact» Commensys Reporter Widget<br/>(CommensysWidgetProvider)"]
+            App_Reporter["«artifact» Commensys Consumer App<br/>(Flutter Engine / lib/main.dart)"]
+        end
+        GPS_Sensor["«device / sensor» GPS / GNSS Receiver"]
+        GPS_Sensor --> App_Reporter
+    end
+
+    subgraph ClientVolunteer["«device» Volunteer Android Device"]
+        subgraph ART_Volunteer["«execution environment» Android OS / ART"]
+            Widget_Volunteer["«artifact» Volunteer Task Widget<br/>(CommensysVolunteerWidgetProvider)"]
+            Receiver_Volunteer["«artifact» Task Action Receiver<br/>(CommensysVolunteerWidgetActionReceiver)"]
+            Gateway_Volunteer["«artifact» VolunteerTaskGateway<br/>(Kotlin REST Gateway)"]
+        end
+    end
+
+    subgraph ClientAdmin["«device» Admin Workstation"]
+        subgraph Browser_Admin["«execution environment» Modern Web Browser"]
+            SPA_Admin["«artifact» Admin Operator Dashboard<br/>(HTML5 / JavaScript / CSS3)"]
+        end
+    end
+
+    subgraph ServerHost["«device» Commencys Server Host (Docker Host / Server Tim)"]
+        subgraph DockerRuntime["«execution environment» Docker Engine (compose.yaml)"]
+            subgraph ContainerAPI["«container» commencys-api (FastAPI / Uvicorn :8000)"]
+                App_API["«artifact» main.py / FastAPI Application"]
+                Workflow_API["«artifact» incident_workflow.py"]
+                AI_API["«artifact» ai_pipeline.py (Laya Client & DBSCAN)"]
+                Security_API["«artifact» security.py & storage.py"]
+            end
+
+            subgraph ContainerPostGIS["«container» postgis (PostGIS 16-3.5 :5432)"]
+                DB_Spatial["«database» commencys<br/>Tables: incidents, assignment_offers,<br/>notification_deliveries, audit_log"]
+                Volume_PG[("«volume» commencys-postgres")]
+                DB_Spatial --- Volume_PG
+            end
+
+            subgraph ContainerKeycloak["«container» keycloak (Keycloak 26.8 :8080)"]
+                IdP_Service["«service» OIDC / OAuth2 Provider"]
+                Realm_Data["«artifact» commencys-realm.json"]
+                Volume_KC[("«volume» commencys-keycloak")]
+                IdP_Service --- Realm_Data
+                IdP_Service --- Volume_KC
+            end
+
+            subgraph ContainerOSRM["«container» osrm (OSRM Backend :5000)"]
+                Routing_Service["«service» OSRM Routed Engine (MLD)"]
+                Volume_OSRM[("«volume» /data/java-latest.osrm")]
+                Routing_Service --- Volume_OSRM
+            end
+
+            subgraph ContainerMailpit["«container» mailpit (Mailpit 1.31 :1025 / 8025)"]
+                Mail_Sink["«service» Local SMTP Dev Sink"]
+            end
+        end
+    end
+
+    subgraph ExternalAIServer["«device» External AI Inference Server (Pre-deployed Host)"]
+        subgraph GPU_Runtime["«execution environment» GPU Inference Runtime"]
+            Laya_Service["«service» Laya Multilingual Model Service<br/>(convaiinnovations/laya-multilingual)<br/><i>Server sudah aktif; tim tidak perlu instal lokal</i>"]
+        end
+    end
+
+    App_Reporter -->|"«protocol» HTTPS / REST (:8000)"| ContainerAPI
+    Gateway_Volunteer -->|"«protocol» HTTPS / REST (:8000)"| ContainerAPI
+    SPA_Admin -->|"«protocol» HTTPS / REST (:8000)"| ContainerAPI
+    SPA_Admin -->|"«protocol» WSS / WebSocket (/ws/alerts)"| ContainerAPI
+
+    ContainerAPI -->|"«protocol» HTTPS / Model API"| ExternalAIServer
+    ContainerAPI -->|"«protocol» TCP / PostgreSQL (:5432)"| ContainerPostGIS
+    ContainerAPI -->|"«protocol» HTTP / OIDC Token Verification (:8080)"| ContainerKeycloak
+    ContainerAPI -->|"«protocol» HTTP / REST Route Query (:5000)"| ContainerOSRM
+    ContainerAPI -->|"«protocol» SMTP / Email Sink (:1025)"| ContainerMailpit

@@ -1,0 +1,25 @@
+{
+  "name": "@commensys/admin-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Distributable loopback Admin Web CLI and CAD console package for Commensys",
+  "bin": {
+    "commencys-admin": "./commencys_admin_cli.mjs"
+  },
+  "scripts": {
+    "start": "node ./commencys_admin_cli.mjs serve",
+    "verify:android-apk": "node ./mobile/verify_android_apk.mjs",
+    "verify:apple-env": "node ./mobile/verify_apple_env.mjs"
+  },
+  "files": [
+    "commencys_admin_cli.mjs",
+    "admin_cli/**",
+    "mobile/**",
+    "README.md"
+  ],
+  "dependencies": {},
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

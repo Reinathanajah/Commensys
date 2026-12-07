@@ -1,0 +1,15 @@
+{
+  "name": "commensys-e2e-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated Playwright Chromium E2E and Lighthouse performance budget harness for Commensys (:8000, :8080, :1880).",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "lighthouse": "^12.6.0"
+  }
+}

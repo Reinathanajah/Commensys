@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Canonical Light Civic Theme -->
+    <color name="commensys_canvas">#F5F5F2</color>
+    <color name="commensys_surface">#FFFFFF</color>
+    <color name="commensys_surface_subtle">#EAF1F8</color>
+    <color name="commensys_ribbon">#A2C2E8</color>
+    <color name="commensys_ribbon_border">#84A7CE</color>
+    <color name="commensys_border_subtle">#E1E5E1</color>
+    <color name="commensys_border_card">#84A7CE</color>
+
+    <!-- Urgency Semantics -->
+    <color name="commensys_red_emergency">#B42318</color>
+    <color name="commensys_red_emergency_hover">#911C13</color>
+    <color name="commensys_orange_urgent">#EA580C</color>
+    <color name="commensys_amber_warning">#CA8A04</color>
+    <color name="commensys_blue_info">#0284C7</color>
+    <color name="commensys_green_success">#16A34A</color>
+
+    <!-- Text Inks -->
+    <color name="commensys_text_primary">#202522</color>
+    <color name="commensys_text_secondary">#606963</color>
+    <color name="commensys_text_muted">#94A3B8</color>
+    <color name="commensys_text_on_accent">#FFFFFF</color>
+
+    <!-- Dark Civic Surface Fallbacks & Card Strokes -->
+    <color name="commensys_dark_bg">#131924</color>
+    <color name="commensys_dark_surface">#0E131C</color>
+    <color name="commensys_card_bg">#FFFFFF</color>
+    <color name="commensys_card_border">#84A7CE</color>
+    <color name="commensys_red_lipstick">#B42318</color>
+    <color name="commensys_divider">#E1E5E1</color>
+</resources>

@@ -1,0 +1,45 @@
+Map<String, dynamic> buildCreateIncidentBody({
+  required String title, required String description, required String category,
+  required double latitude, required double longitude, double? accuracyM, required String locationSource,
+  required String severity, required String reporterName, String? locationName, String? locationToken,
+  String? photoData, String? photoMimeType, String? photoUrl, String? videoUrl,
+  List<Map<String, dynamic>>? mediaItems, String? voiceData, String? voiceMimeType,
+  String? voiceUrl, String? voiceDuration, String channel = 'incident', bool quickSos = false,
+}) => {
+      'title': title, 'description': description, 'category': category.toLowerCase(),
+      'latitude': latitude, 'longitude': longitude, 'accuracy_m': accuracyM, 'location_source': locationSource,
+      'severity': severity.toLowerCase(), 'reporter_name': reporterName,
+      if (locationName != null && locationName.isNotEmpty) 'location_name': locationName,
+      if (locationToken != null && locationToken.isNotEmpty) 'location_token': locationToken,
+      if (photoUrl != null && photoUrl.isNotEmpty) 'photo_url': photoUrl else ...{'photo_data': photoData, 'photo_mime_type': photoMimeType},
+      if (videoUrl != null && videoUrl.isNotEmpty) 'video_url': videoUrl,
+      if (mediaItems != null && mediaItems.isNotEmpty) 'media_items': mediaItems,
+      if (voiceUrl != null && voiceUrl.isNotEmpty) 'voice_url': voiceUrl else ...{'voice_data': voiceData, 'voice_mime_type': voiceMimeType},
+      'voice_duration': voiceDuration,
+      if (channel != 'incident') 'channel': channel,
+      if (quickSos) 'quick_sos': true,
+      'tz_offset_minutes': DateTime.now().timeZoneOffset.inMinutes, 'tz_name': DateTime.now().timeZoneName,
+    };
+
+Map<String, dynamic> buildSosPayloadBody({
+  required double latitude, required double longitude, double? accuracyM, required String locationSource,
+  String? category, String? description, required String reporterName, String? locationName, String? locationToken,
+  String? photoData, String? photoMimeType, String? photoUrl, String? videoUrl,
+  List<Map<String, dynamic>>? mediaItems, String? voiceData, String? voiceMimeType,
+  String? voiceUrl, String? voiceDuration,
+}) => {
+      'latitude': latitude, 'longitude': longitude, 'accuracy_m': accuracyM, 'location_source': locationSource,
+      'category': (category != null && category.isNotEmpty) ? category.toLowerCase() : 'sos',
+      'description': description ?? '', 'reporter_name': reporterName,
+      if (locationName != null && locationName.isNotEmpty) 'location_name': locationName,
+      if (locationToken != null && locationToken.isNotEmpty) 'location_token': locationToken,
+      if (photoUrl != null && photoUrl.isNotEmpty) 'photo_url': photoUrl else ...{
+        if (photoData != null) 'photo_data': photoData,
+        if (photoMimeType != null) 'photo_mime_type': photoMimeType,
+      },
+      if (videoUrl != null && videoUrl.isNotEmpty) 'video_url': videoUrl,
+      if (mediaItems != null && mediaItems.isNotEmpty) 'media_items': mediaItems,
+      if (voiceUrl != null && voiceUrl.isNotEmpty) 'voice_url': voiceUrl else ...{'voice_data': voiceData, 'voice_mime_type': voiceMimeType},
+      'voice_duration': voiceDuration,
+      'tz_offset_minutes': DateTime.now().timeZoneOffset.inMinutes, 'tz_name': DateTime.now().timeZoneName,
+    };

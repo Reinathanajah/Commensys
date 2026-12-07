@@ -1,0 +1,433 @@
+Pertama:
+Pull dan selaraskan branch  workspace lokal ini dengan main pada remote  repository.
+
+Pastikan anda membuat sebuah dokumen bernama INTEGRATE.md di folder KeepUp (Buat foldernya)
+
+
+
+Buat folder Demo menjadi .gitignore, buat Folder INTEGRATE.md dan menjadi .gitignore jg dan segala .test yang dibuatkan pada tahap tahap berikutnya ikut termasuk ke  .gitignore. 
+
+Tugas anda disini adalah mencacah pengertian / pemahaman menjadi minimal 6 buah. 
+
+Pertama, pada sisi User terdapat fungsional Sign in, 
+* Pastikan di kebutuhan sign in, anda untuk test harus menggunakan hardcoded credential yang sudah tersedia. 
+* Terdapat fungsional yang perlu diperhatikan dan diintegrate dengan backend, yakni pelaporan melalui tap pada Button, pelaporan melalui form. Pastikan semuanya terdapat kesambungan dengan backend. 
+* Kemudian mengenai Form, pastikan anda sudah mengimplementasi PENGAMBILAN FOTO dan PENGAMBILAN VOICE NOTE YANG SENYATA mungkin 
+* Pastikan setiap user yang login, terdapat pin nya pada Peta yang menunjukkan lokasi yang sebenarnya. 
+* Pastikan ketiga elemen pelaporan tombol - form - elemen koherensi user bisa terwujud.
+
+
+------------------------
+INI ADALAH TAHAP PLANNING yang sangat krusial. 
+
+Pastikan anda membuat MD baru INTEGRATE_xx per bagian. 
+Planning pada MD ini akan dipakai nanti untuk pengerjaan sebenarnya. oleh karena itu, pahami setiap  seluk beluk arsitektur yang ada pada Commensys ini dengan baik. 
+-----------------------------------
+Semua file MD. harus  dibuat sedetail dan dengan target verifikasi 100% agar fitur fitur tersebut berkembang secara maksimal dan teruji dengan baik. 
+
+Untuk referensi, selain dokumentasi pada Internet, 
+------------------------
+Saya juga mewajibkan anda untuk menelusuri D:\TheWeb\Kalceria. INI PENTING, karena Kalceria merupakan App yang sudah berjalan pada Produksi, dan Commensys mendapatkan porsi yang sangat banyak terkait fitur fitur  ini, karena semua fitur  pada Commensys merupakan INHERITANCE dalam bentuk yang berbeda. 
+-----------------------
+Karena pada proyek ini, implementasi FastAPI masih banyak yang bolong. 
+pastikan setiap bagian juga kalua bisa selipkan INTEGRATE_BACKEND_xx agar Fungsi fastApi dan Backend yang masih bolong bolong, dapat diperbaiki dengan benar, dan sejalan dengan script test. 
+-----------------------
+Karena disitu banyak sekali bagian modularitas yang bisa dijamin dan bisa digunakan Kembali pada fungsi ini. 
+---------------------------
+pastikan anda memetakan fungsi fungsi koding dengan Bahasa yang sebenarnya. 
+untuk mobile app , memakai Flutter pada Commensys, dan juga untuk Widget, dan Web disesuaikan dengan keterangannya masing masing. 
+
+Pastikan mereka mendapatkan implementasi / translasi yang baik dan tanpa meregresikan fungsi apa pun. 
+
+
+#####################
+Keempat :
+
+
+
+* Pastikan widget terkoneksi dengan backend dan realtime. 
+
+
+
+* Karena ini masih lokal, maka pastikan dulu setiap ada tiket masuk ke backend, tiket bisa diproses dan MASUK KE ADMIN WEBPAGE Dan juga DAPAT MENUMPUK KE ANTRIAN WIDGET. 
+
+
+
+* Pastikan setiap fungsional pada Widget nyata, termasuk photo dan voice note yang diupload volunteer bisa secara nyata terdengar dan terlihat. Oleh karena itu semua mock dan dummy harus semuanya terhapus dan di sanitize secara bersih. 
+
+
+
+* Pastikan juga Redirect ke App berjalan dengan baik. (Manajemen state harus dilakukan secara benar ,dan tanpa ada bug , roll over yang defect.
+
+
+
+
+
+
+
+
+
+
+
+INI ADALAH TAHAP PLANNING yang sangat krusial. 
+
+
+
+
+
+
+
+Pastikan anda membuat MD baru INTEGRATE_xx per bagian. 
+
+
+
+Planning pada MD ini akan dipakai nanti untuk pengerjaan sebenarnya. oleh karena itu, pahami setiap  seluk beluk arsitektur yang ada pada Commensys ini dengan baik. 
+
+
+
+-----------------------------------
+
+
+
+Semua file MD. harus  dibuat sedetail dan dengan target verifikasi 100% agar fitur fitur tersebut berkembang secara maksimal dan teruji dengan baik. 
+
+
+
+
+
+
+
+Untuk referensi, selain dokumentasi pada Internet, 
+
+
+
+------------------------
+
+
+
+Saya juga mewajibkan anda untuk menelusuri D:\TheWeb\Kalceria. INI PENTING, karena Kalceria merupakan App yang sudah berjalan pada Produksi, dan Commensys mendapatkan porsi yang sangat banyak terkait fitur fitur  ini, karena semua fitur  pada Commensys merupakan INHERITANCE dalam bentuk yang berbeda. 
+
+
+
+-----------------------
+
+
+
+Karena pada proyek ini, implementasi FastAPI masih banyak yang bolong. 
+
+
+
+pastikan setiap bagian juga kalua bisa selipkan INTEGRATE_BACKEND_xx agar Fungsi fastApi dan Backend yang masih bolong bolong, dapat diperbaiki dengan benar, dan sejalan dengan script test. 
+
+
+
+-----------------------
+
+
+
+Karena disitu banyak sekali bagian modularitas yang bisa dijamin dan bisa digunakan Kembali pada fungsi ini. 
+
+
+
+---------------------------
+
+
+
+pastikan anda memetakan fungsi fungsi koding dengan Bahasa yang sebenarnya. 
+
+
+
+untuk mobile app , memakai Flutter pada Commensys, dan juga untuk Widget, dan Web disesuaikan dengan keterangannya masing masing. 
+
+
+
+
+
+
+
+Pastikan mereka mendapatkan implementasi / translasi yang baik dan tanpa meregresikan fungsi apa pun. 
+
+
+
+#######################################################
+Kelima adalah mengenai perkiraan rute Eta OSRM dan polling lokasi realtime. 
+
+* Ketika user melihat (Volunteer) mengecek pada Laman app yang menunjukkan perkiraan rute dilakukan secara real-time daripada Frekuensi Polling pengguna. 
+* INI ADALAH FITUR PALING KRUSIAL, pasalnya akan anda dua akun, pastikan kedua akun bisa digunakan pada other end. 
+* Saat ini sedang lokal, tapi pastikan fitur ini nyata. 
+* Buat satu user dummy (TETAPI MEMILIKI DATA NYATA PADA BACKEND) yang dapat dihapus diubah. 
+* Alur test live , saya akan menerima request dan sistem akan menunjukkan perkiraan waktu dan rute yang paling baik untuk dipilih berdasarkan OSRM. 
+* Kemudian saat menerima, Sekarang fungsi masih UI, buatlah agar fungsi tersebut bisa menjadi seperti Google Map polling dan dinamis, jadi posisi kita bergerak kemana , bisa di-update secara terus menerus dengan interval wajar sampai kita menyentuh lokasi target. 
+* Ini adalah fitur krusial, PASTIKAN TERHUBUNG DENGAN BACKEND.
+
+
+##########################
+Keenam : Pastikan Integration dilaksanakan dengan penginstalan compartment yang dibutuhkan pada local saya. Mengingat stack aplikasi ini yang memakai Docker dsbgnya. 
+Buatlah agar Worktree Comensys agar sepenuhnya bisa mengkoordinasi dan menjalankan hal yang diperlukan untuk mendapatkan fitur yang seutuhnya.
+
+Download saja sekira nya image yang perlu di download, atau konfigurasikan sedemikian agar run local bisa menjadi light, dan terpadu. 
+
+INI ADALAH TAHAP PLANNING yang sangat krusial. 
+
+Pastikan anda membuat MD baru INTEGRATE_xx per bagian. 
+Planning pada MD ini akan dipakai nanti untuk pengerjaan sebenarnya. oleh karena itu, pahami setiap  seluk beluk arsitektur yang ada pada Commensys ini dengan baik. 
+-----------------------------------
+Semua file MD. harus  dibuat sedetail dan dengan target verifikasi 100% agar fitur fitur tersebut berkembang secara maksimal dan teruji dengan baik. 
+
+Untuk referensi, selain dokumentasi pada Internet, 
+------------------------
+Saya juga mewajibkan anda untuk menelusuri D:\TheWeb\Kalceria. INI PENTING, karena Kalceria merupakan App yang sudah berjalan pada Produksi, dan Commensys mendapatkan porsi yang sangat banyak terkait fitur fitur  ini, karena semua fitur  pada Commensys merupakan INHERITANCE dalam bentuk yang berbeda. 
+-----------------------
+Karena pada proyek ini, implementasi FastAPI masih banyak yang bolong. 
+pastikan setiap bagian juga kalua bisa selipkan INTEGRATE_BACKEND_xx agar Fungsi fastApi dan Backend yang masih bolong bolong, dapat diperbaiki dengan benar, dan sejalan dengan script test. 
+-----------------------
+Karena disitu banyak sekali bagian modularitas yang bisa dijamin dan bisa digunakan Kembali pada fungsi ini. 
+---------------------------
+pastikan anda memetakan fungsi fungsi koding dengan Bahasa yang sebenarnya. 
+untuk mobile app , memakai Flutter pada Commensys, dan juga untuk Widget, dan Web disesuaikan dengan keterangannya masing masing. 
+
+Pastikan mereka mendapatkan implementasi / translasi yang baik dan tanpa meregresikan fungsi apa pun. 
+#######################################################
+7A :
+Pastikan segala  fitur pada Admin Web (Bukan di Folder demo dan selaraskan juga fungsi realtime. 
+
+Pastikan setiap fungsi penerimaan tiket  di bilah bar samping kiri bisa  terjalankan dengan metadata yang lengkap. 
+
+Oleh karena itu, 
+Pada Main, JoshRiang sudah menintegrasikan Server Laya ke  Server Private dia. 
+Meskipun mesin adalah Local, pastikan dapat memperoleh koneksi yang dikonfirugasikan untuk 
+
+- Sesama Slice  User. 
+- User  - Admin 
+- User - Backend 
+- Admin -  Backend 
+- User / Admin - Backend - Laya - Pipeline Lengkap.
+- Walaupun semua komposisi App  utama masih pada tahap pengembangan lokal. 
+
+
+Pastikan diverifikasi lajurnya agar setiap ticket, dapat dikonfigurasikan dan diterima oleh Laya terlebih dahulu yang akan menjadi pertimbangan Human In The Loop yang aktif. 
+
+Pastikan hal ini merupakan blocking tetapi berjalan secara paralel, jadi laporan akan sampai ke Volunteer dengan realtime, dan akan diproses oleh Laya untuk di analisis oleh Web Admin dengan realtime juga. 
+
+INI ADALAH TAHAP PLANNING yang sangat krusial. 
+
+Pastikan anda membuat MD baru INTEGRATE_xx per bagian. 
+Planning pada MD ini akan dipakai nanti untuk pengerjaan sebenarnya. oleh karena itu, pahami setiap  seluk beluk arsitektur yang ada pada Commensys ini dengan baik. 
+-----------------------------------
+Semua file MD. harus  dibuat sedetail dan dengan target verifikasi 100% agar fitur fitur tersebut berkembang secara maksimal dan teruji dengan baik. 
+
+Untuk referensi, selain dokumentasi pada Internet, 
+------------------------
+Saya juga mewajibkan anda untuk menelusuri D:\TheWeb\Kalceria. INI PENTING, karena Kalceria merupakan App yang sudah berjalan pada Produksi, dan Commensys mendapatkan porsi yang sangat banyak terkait fitur fitur  ini, karena semua fitur  pada Commensys merupakan INHERITANCE dalam bentuk yang berbeda. 
+-----------------------
+Karena pada proyek ini, implementasi FastAPI masih banyak yang bolong. 
+pastikan setiap bagian juga kalua bisa selipkan INTEGRATE_BACKEND_xx agar Fungsi fastApi dan Backend yang masih bolong bolong, dapat diperbaiki dengan benar, dan sejalan dengan script test. 
+-----------------------
+Karena disitu banyak sekali bagian modularitas yang bisa dijamin dan bisa digunakan Kembali pada fungsi ini. 
+---------------------------
+pastikan anda memetakan fungsi fungsi koding dengan Bahasa yang sebenarnya. 
+untuk mobile app , memakai Flutter pada Commensys, dan juga untuk Widget, dan Web disesuaikan dengan keterangannya masing masing. 
+
+Pastikan mereka mendapatkan implementasi / translasi yang baik dan tanpa meregresikan fungsi apa pun. 
+######################################################
+7B : 
+
+Pastikan untuk setiap ticket, Algoritma DBSCAN juga berfungsi secara nyata pada inferensi Clustering. 
+
+
+
+Pasalnya, kita harus memastikam DBSCAN menyerap dan melakukan pekerjaan nya untuk setiap ticket pool yang dikelompokkan berdasarkan interval waktu dan interval lokasi serta hal lainnya. 
+
+
+
+Pastikan inferensi DBSCAN menyambung dan melakukan inferensi pada Dashboard Admin Web secara realtime tanpa blocking pada Sisi User. 
+
+Pastikan juga diselaraskan dengan format UI 
+
+
+
+Untuk fungsi lain untuk Telemetri pada bagian atas yaitu Yang menunjukkan seberapa banyaknya orang yang sedang Online, Pastikan juga itu disambungkan dengan data asli dari run local pada Widget  dan juga pada App yang dijalankan pada  User.  
+
+
+
+Untuk Setiap data pada Admin Web, Ticket mohon disanitasi, sehingga penerimaan Foto dan Voice Note  termasuk pada Data asli dan merupakan input dari user asli. 
+
+
+
+----------------
+
+Oleh karena itu, pastikan pengelolaan pada Tab Kanan dapat menghasilkan Output Laya, 
+
+Deskripsi 
+
+Dan Lattitude - Sebagainya 
+
+Yang dapat dipertanggungjawabkan sebenar - benarnya. 
+
+DAN NYATA bukan shallow copy, injeksi mock dsbgnya.
+
+
+
+Untuk Report Account, mohon juga  dijalankan dengan sebenar benarnya, pastikan Vertical Slices Skenario Pelaporan akun dapat bekerja dengan nyata dan sebenar -  benarnya. 
+
+
+
+Kemudian verifikasi lagi setiap Feature pada Admin Web agar bisa berjalan dengan benar. 
+
+################################################
+8 : 
+Pastikan Admin Web mendapatkan fungsi yang sama seperti penginstalan Node-RED. 
+Namun 
+Saat penginstallan, user yang ingin mendownload packagenya 
+Harus memasukkan prompt CLI berbentuk kredensial 
+
+username : 
+password : 
+
+Agar package terlindungi, 
+pastikan anda mengimpor dan mereverse engineer cara konfigurasi package node red, 
+Agar admin web dapat dimuat pada Port  local dan loopback nya mengarah sesuai best practice keamanan. 
+
+Serta juga, 
+Pastikan segala modul kemananan, anda impor  bagian yang diperlukan daripada Kalceria dan sesuaikan implementasinya pada Aplikasi Commensys ini, 
+Jangan ubah apa  apa  pada  kalceria. 
+
+Hal ini penting agar Admin Web bisa dikontrol Jarak jauh dan memberikan audit fleksibel dan koneksi graph yang nyata dan aman bagi para pengguna, model Laya, dsbgnya. 
+
+---------------------------------
+##############################################
+9:
+Apabila anda liat Kalceria, 
+Pada bagian Map Page, Hal tersebut responsive dan dapat diadopsi pada App Comensys. 
+
+hal yang tidak boleh diganti adalah 
+Logo Commensys 
+BG Yang merupakan assets. 
+
+Nah selebihnya, 
+kita dapat meniru 100% dari SEMUA ELEMEN pada Kalceria. 
+
+------------------
+pertama adalah Tombol Tombol pada App. 
+pastikan, buang kotak semi transparent, 
+Dan pastikan struktur icon pada setiap kebakaran, medis, itu diganti dengan icont terkait, 
+Dan tombol SOS, mohon dibuat lebih diterima dan sesuai dengan DNA Kalceria. 
+
+Anda bisa menelusuri Map Page frontend dan menelusuri picture  1 yang saya kasih ke anda. 
+
+------------------------------------
+Lalu untuk bagian Form Laporan Sidebar, kita  bisa mendelegasikan Find Other Kalcerian pada Kalcerian Panel dengan topologi Layout dan inheritance elemen yang relevan dengan design yang serupa. 
+
+Import bagian yang menurutmu relevan agar bisa berjalan dengan baik. 
+--------------------------------------------------
+Kemudian untuk Panel Setting, juga kita bisa mengimportnya dengan Edit Profile Setting, tanpa menghilangkan Background Pada  Commensys yang sudah disetting. 
+
+
+INI ADALAH TAHAP PLANNING yang sangat krusial. DAN INI ADALAH DESIGN SIDE, jadi PASTIKAN SEGALA FUNGSIONAL TETAP BERFUNGSI DAN TIDAK REGRESS.
+
+Pastikan anda membuat MD baru INTEGRATE_xx per bagian. 
+Planning pada MD ini akan dipakai nanti untuk pengerjaan sebenarnya. oleh karena itu, pahami setiap  seluk beluk arsitektur yang ada pada Commensys ini dengan baik. 
+-----------------------------------
+Semua file MD. harus  dibuat sedetail dan dengan target verifikasi 100% agar fitur fitur tersebut berkembang secara maksimal dan teruji dengan baik. 
+
+Untuk referensi, selain dokumentasi pada Internet, 
+------------------------
+Saya juga mewajibkan anda untuk menelusuri D:\TheWeb\Kalceria. INI PENTING, karena Kalceria merupakan App yang sudah berjalan pada Produksi, dan Commensys mendapatkan porsi yang sangat banyak terkait fitur fitur  ini, karena semua fitur  pada Commensys merupakan INHERITANCE dalam bentuk yang berbeda. 
+-----------------------
+Karena pada proyek ini, implementasi FastAPI masih banyak yang bolong. 
+pastikan setiap bagian juga kalua bisa selipkan INTEGRATE_BACKEND_xx agar Fungsi fastApi dan Backend yang masih bolong bolong, dapat diperbaiki dengan benar, dan sejalan dengan script test. 
+-----------------------
+Karena disitu banyak sekali bagian modularitas yang bisa dijamin dan bisa digunakan Kembali pada fungsi ini. 
+---------------------------
+pastikan anda memetakan fungsi fungsi koding dengan Bahasa yang sebenarnya. 
+untuk mobile app , memakai Flutter pada Commensys, dan juga untuk Widget, dan Web disesuaikan dengan keterangannya masing masing. 
+
+Pastikan mereka mendapatkan implementasi / translasi yang baik dan tanpa meregresikan fungsi apa pun. 
+
+
+###############################################################
+10. 
+Pastikan anda mengimpor setting Voice Note dan Perekaman kamera (Ijin perangkat) sebagaimana kalceria lakukan pada Map Page, Hal ini penting, karena pada CHATBOX  DI KALCERIA (D:\TheWeb\Kalceria), kita sudah melihat bahwa Chatbox, Voice Note  dan Kameranya sangat  stabil pada Kalceria, 
+Oleh karena itu, implementasikan hal ini juga pada Aplikasi kita. 
+------------------------
+Dan pastikan juga UI UX  terhadap Form, dan MAP  LAYOUT, 
+MENIRU DAN MENGIHERITANCE dengan cara mengolah apa yang sudah apda  Kalceria, 
+Mulai dari system location polling (kita sudah ada, namun perkuat  lagi ensure tidak ada celah bug) dan juga mengenai Elemen UI  pada MAP juga, disesuaikan dan didevelop persilangan design yang mutakhir.
+------------------------
+pastikan juga, Untuk mekanisme layer, jangan redup,
+------------------------
+Mohon Overhaul Redup State, pada Penerimaan Laporan, agar benar benar realtime, dan redup timenya  benar benar sesuai dengan backend pipeline
+------------------------
+Kalceria sudah menyediakan management state itu seperti pada saat Sedang Logging Out pada landing page, dan juga  ringkasan laporan sudah terdapat design mutakhirnya  pada form Need Our Help  pada Kalceria. 
+------------------------
+Serta penyesuaian color palettenya MOHON JANGAN GLOW, 
+pastikan tetap petahankan warna dari Commensys. 
+
+------------------------
+Terlebih lagi untuk Widget, 
+Kita masih sangat AI-Ish, 
+Pastikan, mekanisme widget, mengikuti standar widget Beta App yang sesuai, dipadukan dengan kesiapan dan kesesuaian Kalceria Map Page, dan pertahankan juga Koherensi terhadap Commensysnya.
+------------------------
+
+Pastikan juga, 
+Saat kita melihat Peta dan dalam perjalanan untuk menuju State penerimaan Laporan dan Volunteer beraksi, 
+------------------------
+Sebenarnya Kalceria juga sudah menyiapkan elemen UI / UX yang serupa pada Map Page, kulik dan petakan lebih detail lagi, sehingga palette dapat terukir sempurna pada Commensys sebagai Baseline Minimum.
+
+
+INI ADALAH TAHAP PLANNING yang sangat krusial. DAN INI ADALAH DESIGN SIDE, jadi PASTIKAN SEGALA FUNGSIONAL TETAP BERFUNGSI DAN TIDAK REGRESS.
+
+Pastikan anda membuat MD baru INTEGRATE_xx per bagian. 
+Planning pada MD ini akan dipakai nanti untuk pengerjaan sebenarnya. oleh karena itu, pahami setiap  seluk beluk arsitektur yang ada pada Commensys ini dengan baik. 
+-----------------------------------
+Semua file MD. harus  dibuat sedetail dan dengan target verifikasi 100% agar fitur fitur tersebut berkembang secara maksimal dan teruji dengan baik. 
+
+Untuk referensi, selain dokumentasi pada Internet, 
+------------------------
+Saya juga mewajibkan anda untuk menelusuri D:\TheWeb\Kalceria. INI PENTING, karena Kalceria merupakan App yang sudah berjalan pada Produksi, dan Commensys mendapatkan porsi yang sangat banyak terkait fitur fitur  ini, karena semua fitur  pada Commensys merupakan INHERITANCE dalam bentuk yang berbeda. 
+-----------------------
+Karena pada proyek ini, implementasi FastAPI masih banyak yang bolong. 
+pastikan setiap bagian juga kalua bisa selipkan INTEGRATE_BACKEND_xx agar Fungsi fastApi dan Backend yang masih bolong bolong, dapat diperbaiki dengan benar, dan sejalan dengan script test. 
+-----------------------
+Karena disitu banyak sekali bagian modularitas yang bisa dijamin dan bisa digunakan Kembali pada fungsi ini. 
+---------------------------
+pastikan anda memetakan fungsi fungsi koding dengan Bahasa yang sebenarnya. 
+untuk mobile app , memakai Flutter pada Commensys, dan juga untuk Widget, dan Web disesuaikan dengan keterangannya masing masing. 
+
+Pastikan mereka mendapatkan implementasi / translasi yang baik dan tanpa meregresikan fungsi apa pun. 
+
+######################################
+11. 
+Pull dari Branch backend pada Remote Repository, dan analisis semua file di dalamnya secara  utuh. 
+Semua yang ada pada  Backend tersebut, sudah terdefinisikan secara sempurna 
+Disana merupakan implementasi  backend lengkap sebenarnya, jadi sebelum kita lanjut untuk  impelmentasi Integrate - Integrate Backend secara satu persatu. 
+
+Pastikan setiapn MD rencana  1 - 10, semua Backend Integration Planning harus berpegang dengan prinsip murnni. 
+* Setiap implementasi Backend harus diselaraskan dengan apa yang sudah ada pada Branch Backend. 
+
+Oleh karena itu, untuk step ke  11 , ini saya akan kasih anda 6 kali iterasi untuk menganalisis dalam dlam dan mengulang step 11 ini (lewati pull pada iterasi ke 2 - 6) sehingga semua backend pada Branch tersebut, dan backend yang kita buat, TIDAK ADA YANG OVERLAP, TIDAK ADA YANG REDUNDANT, dan UNUSED SCHEMA /  CONFIGURATION that NOT  ALIGN OF  WHAT THE REAL PROGRESS SHOULD BE. 
+
+
+INI ADALAH TAHAP PLANNING yang sangat krusial. DAN INI ADALAH PERCAMMPURAN yang KRUSIAL, PASALNYA BACKEND dan semuanya, harus matang SEBELUM IMPLEMENTASI 1 -  10 yang akan kita  lakukan.
+
+Pastikan anda membuat MD baru INTEGRATE_xx per bagian. 
+Planning pada MD ini akan dipakai nanti untuk pengerjaan sebenarnya. oleh karena itu, pahami setiap  seluk beluk arsitektur yang ada pada Commensys ini dengan baik. 
+-----------------------------------
+Semua file MD. harus  dibuat sedetail dan dengan target verifikasi 100% agar fitur fitur tersebut berkembang secara maksimal dan teruji dengan baik. 
+
+Untuk referensi, selain dokumentasi pada Internet, 
+------------------------
+Saya juga mewajibkan anda untuk menelusuri D:\TheWeb\Kalceria. INI PENTING, karena Kalceria merupakan App yang sudah berjalan pada Produksi, dan Commensys mendapatkan porsi yang sangat banyak terkait fitur fitur  ini, karena semua fitur  pada Commensys merupakan INHERITANCE dalam bentuk yang berbeda. 
+-----------------------
+Karena pada proyek ini, implementasi FastAPI masih banyak yang bolong. 
+pastikan setiap bagian juga kalua bisa selipkan INTEGRATE_BACKEND_xx agar Fungsi fastApi dan Backend yang masih bolong bolong, dapat diperbaiki dengan benar, dan sejalan dengan script test. 
+-----------------------
+Karena disitu banyak sekali bagian modularitas yang bisa dijamin dan bisa digunakan Kembali pada fungsi ini. 
+---------------------------
+pastikan anda memetakan fungsi fungsi koding dengan Bahasa yang sebenarnya. 
+untuk mobile app , memakai Flutter pada Commensys, dan juga untuk Widget, dan Web disesuaikan dengan keterangannya masing masing. 
+
+Pastikan mereka mendapatkan implementasi / translasi yang baik dan tanpa meregresikan fungsi apa pun. 
+
+
+######################

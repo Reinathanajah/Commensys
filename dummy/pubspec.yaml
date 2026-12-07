@@ -1,0 +1,16 @@
+name: commensys_dummy
+description: Isolated Commensys dummy surfaces (Mobile HomeScreen Dummy, QA Cards, Navigation Simulator) wired to live device mechanisms.
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  latlong2: ^0.9.0
+  commencys:
+    path: ..

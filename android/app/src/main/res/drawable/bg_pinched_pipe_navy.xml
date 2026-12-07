@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="78dp"
+    android:viewportWidth="180"
+    android:viewportHeight="78">
+    <!-- Picture 1 borderless deep-navy pinched pipe dual-chamber silhouette -->
+    <path
+        android:fillColor="#081630"
+        android:pathData="M16,2 L66,2 C76,2 80,26 90,26 C100,26 104,2 114,2 L164,2 C172.8,2 178,7.2 178,16 L178,62 C178,70.8 172.8,76 164,76 L114,76 C104,76 100,52 90,52 C80,52 76,76 66,76 L16,76 C7.2,76 2,70.8 2,62 L2,16 C2,7.2 7.2,2 16,2 Z" />
+</vector>

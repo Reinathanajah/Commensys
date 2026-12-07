@@ -1,0 +1,65 @@
+[project]
+name = "commensys-backend"
+version = "1.1.0"
+description = "Commensys community incident reporting, non-blocking AI triage, and volunteer coordination API."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = [
+    ".git",
+    ".venv",
+    ".pycache",
+    ".local",
+    ".dart_tool",
+    "build",
+    "android",
+    "DocsArchive",
+    "test/Test_E2E_Browser/node_modules",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B", "C90", "UP", "PIE", "C4"]
+ignore = [
+    "B008",  # FastAPI Header/Query/Depends defaults are idiomatic
+    "B905",  # zip() strict= is optional on bounded equal-length slices
+    "E501",  # Line length is enforced by ruff format
+    "S101",  # assert is used in tests and smoke verifiers
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 20
+
+[tool.ruff.lint.per-file-ignores]
+"backend/scripts/**" = ["E402"]
+"dummy/backend/scripts/**" = ["E402"]
+"backend/app/persistence/storage.py" = ["E402"]
+"test/**" = ["S105", "S106", "S108", "S310", "S603", "S607", "S608", "E402", "C901"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_redundant_casts = true
+warn_unused_configs = true
+check_untyped_defs = true
+strict_equality = true
+no_implicit_optional = true
+exclude = "(^build/|^\\.venv/|^\\.pycache/|^DocsArchive/)"
+
+[tool.coverage.run]
+source = ["backend/app"]
+omit = ["*/__pycache__/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.bandit]
+exclude_dirs = ["test", ".venv", ".pycache", "build"]

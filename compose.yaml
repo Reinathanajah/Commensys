@@ -1,0 +1,148 @@
+services:
+  redis:
+    image: redis:7-alpine
+    profiles: [data, api]
+    command: [redis-server, --maxmemory, 256mb, --maxmemory-policy, allkeys-lru, --save, ""]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: [CMD-SHELL, "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  postgis:
+    image: postgis/postgis:16-3.5
+    profiles: [data, api]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-commencys}
+      POSTGRES_USER: ${POSTGRES_USER:-commencys}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-commencys-local-only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - commencys-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -p 5432 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [data, api]
+    depends_on:
+      postgis:
+        condition: service_healthy
+    environment:
+      COMMENCYS_MIGRATE_URL: postgresql://${POSTGRES_USER:-commencys}:${POSTGRES_PASSWORD:-commencys-local-only}@postgis:5432/${POSTGRES_DB:-commencys}
+    command: ["python", "-B", "backend/scripts/apply_migrations.py"]
+    restart: "no"
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:26.10-debian
+    profiles: [routing]
+    command:
+      - osrm-routed
+      - --algorithm
+      - mld
+      - --mmap
+      - --max-alternatives
+      - "3"
+      - --default-radius
+      - "5000"
+      - /data/indonesia-latest.osrm
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - "${OSRM_CAR_DIR:-./.local/osrm/car}:/data:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "grep -qi ':1388' /proc/net/tcp || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  osrm-motorcycle:
+    image: ghcr.io/project-osrm/osrm-backend:26.10-debian
+    profiles: [routing]
+    command:
+      - osrm-routed
+      - --algorithm
+      - mld
+      - --mmap
+      - --max-alternatives
+      - "3"
+      - --default-radius
+      - "5000"
+      - /data/indonesia-latest.osrm
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - "${OSRM_MOTORCYCLE_DIR:-./.local/osrm/motorcycle}:/data:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "grep -qi ':1388' /proc/net/tcp || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  osrm-foot:
+    image: ghcr.io/project-osrm/osrm-backend:26.10-debian
+    profiles: [routing]
+    command:
+      - osrm-routed
+      - --algorithm
+      - mld
+      - --mmap
+      - --max-alternatives
+      - "3"
+      - --default-radius
+      - "5000"
+      - /data/indonesia-latest.osrm
+    ports:
+      - "127.0.0.1:5002:5000"
+    volumes:
+      - "${OSRM_FOOT_DIR:-./.local/osrm/foot}:/data:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "grep -qi ':1388' /proc/net/tcp || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: [api]
+    depends_on:
+      postgis:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      STATE_BACKEND: ${STATE_BACKEND:-postgres}
+      POSTGRES_HOST: postgis
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-commencys}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-commencys_app}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:-commencys-local-only}
+      REDIS_URL: redis://redis:6379/0
+      OSRM_BASE_URL: ${OSRM_BASE_URL:-http://osrm:5000}
+      OSRM_MOTORCYCLE_URL: ${OSRM_MOTORCYCLE_URL:-http://osrm-motorcycle:5000}
+      OSRM_FOOT_URL: ${OSRM_FOOT_URL:-http://osrm-foot:5000}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)\""]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+volumes:
+  commencys-postgres:

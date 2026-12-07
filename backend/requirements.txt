@@ -1,0 +1,9 @@
+# Runtime dependencies for the FastAPI service and its declared integration seams.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+httpx>=0.27,<1
+psycopg[binary]>=3.2,<4
+psycopg-pool>=3.2,<4
+pydantic-settings>=2.6,<3
+PyJWT[crypto]>=2.9,<3
+scikit-learn>=1.5,<2

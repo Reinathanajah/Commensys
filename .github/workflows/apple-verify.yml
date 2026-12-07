@@ -1,0 +1,59 @@
+name: Apple iOS & macOS Verification
+
+on:
+  push:
+    branches: [main, Commensys-v1.0]
+    paths:
+      - 'ios/**'
+      - 'macos/**'
+      - 'lib/**'
+      - 'pubspec.yaml'
+      - 'tools/mobile/verify_apple_env.mjs'
+      - '.github/workflows/apple-verify.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'macos/**'
+      - 'lib/**'
+      - 'pubspec.yaml'
+  workflow_dispatch:
+    inputs:
+      api_base:
+        description: 'Live backend API base URL'
+        required: false
+        default: 'https://api.commensys.my.id'
+
+permissions:
+  contents: read
+
+jobs:
+  ios-simulator-install-and-macos-build:
+    runs-on: macos-latest
+    env:
+      API_BASE: ${{ github.event.inputs.api_base || 'https://api.commensys.my.id' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.6'
+          cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Apple project hygiene and entitlements
+        run: node tools/mobile/verify_apple_env.mjs
+      - name: Fetch Flutter packages & CocoaPods
+        run: flutter pub get
+      - name: Build iOS Simulator app and verify live xcrun simctl install + launch
+        run: node tools/mobile/verify_apple_env.mjs --install-sim --backend "$API_BASE"
+      - name: Build macOS release desktop app
+        run: flutter build macos --release --dart-define=API_BASE="$API_BASE"
+      - name: Upload iOS Simulator & macOS build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: commensys-apple-builds
+          path: |
+            build/ios/iphonesimulator/Runner.app
+            build/macos/Build/Products/Release/commencys.app
+          if-no-files-found: warn

@@ -1,0 +1,9 @@
+# Default code ownership for review routing
+* @JoshRiang @Reinathanajah @alwahibrr
+
+# Security-critical surfaces and CI gates
+/.github/ @JoshRiang @Reinathanajah @alwahibrr
+/backend/app/auth/ @JoshRiang @Reinathanajah @alwahibrr
+/backend/app/security_guard/ @JoshRiang @Reinathanajah @alwahibrr
+/backend/migrations/ @JoshRiang @Reinathanajah @alwahibrr
+/tools/ @JoshRiang @Reinathanajah @alwahibrr

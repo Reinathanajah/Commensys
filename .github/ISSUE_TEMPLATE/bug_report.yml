@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a reproducible bug in the Commensys backend, Flutter client, or Admin CLI
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected Surface
+      options:
+        - Backend API / WebSocket (:8000)
+        - Flutter Client (Android / macOS / Web preview)
+        - Android Native Home Widget
+        - Admin CLI / CAD Console (:1880)
+        - CI / Docker / Migrations
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear, concise description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run ...
+        2. Send request / tap ...
+        3. Observe error ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Evidence (Redacted)
+      description: Paste redacted logs or test output. Never include `.env` secrets, tokens, or personal data.

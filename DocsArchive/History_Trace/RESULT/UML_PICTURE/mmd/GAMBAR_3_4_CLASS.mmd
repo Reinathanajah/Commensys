@@ -1,0 +1,137 @@
+classDiagram
+    direction TB
+
+    class StateStore {
+        <<Protocol / Interface>>
+        +load() Tuple
+        +commit_change(ticket_id, ticket, audit, idempotency_key, idempotency_value) void
+        +ping() void
+    }
+
+    class SQLiteStateStore {
+        -Path path
+        +load() Tuple
+        +commit_change(ticket_id, ticket, audit, ...) void
+        +ping() void
+    }
+
+    class PostgresStateStore {
+        -str database_url
+        +load() Tuple
+        +commit_change(ticket_id, ticket, audit, ...) void
+        +ping() void
+    }
+
+    StateStore <|.. SQLiteStateStore : implements
+    StateStore <|.. PostgresStateStore : implements
+
+    class Incident {
+        +str id
+        +str title
+        +str description
+        +str category
+        +str severity
+        +float latitude
+        +float longitude
+        +str location_source
+        +float accuracy_m
+        +str urgency
+        +str status
+        +bool needs_review
+        +str cluster_id
+        +datetime created_at
+        +is_sos() bool
+        +has_valid_location() bool
+    }
+
+    class AssignmentOffer {
+        +str id
+        +str incident_id
+        +str volunteer_ref
+        +str offered_by
+        +str status
+        +datetime offered_at
+        +datetime responded_at
+        +str response_note
+        +is_pending() bool
+    }
+
+    class NotificationDelivery {
+        +str id
+        +str offer_id
+        +str channel
+        +str status
+        +datetime attempted_at
+        +datetime delivered_at
+    }
+
+    class AuditLogEntry {
+        +int seq
+        +str incident_id
+        +str actor
+        +str action
+        +str model_version
+        +datetime timestamp
+        +dict detail
+    }
+
+    Incident "1" *-- "0..*" AssignmentOffer : contains
+    AssignmentOffer "1" *-- "0..*" NotificationDelivery : tracks
+    Incident "1" *-- "0..*" AuditLogEntry : records
+
+    class IncidentWorkflow {
+        +record_report(payload, is_sos) dict
+        +approve_assignment_offer(incident_id, actor) dict
+        +record_assignment_decision(incident_id, actor, accepted) dict
+        +record_admin_review(incident_id, actor, changes, reason) dict
+        +record_resolution(incident_id, actor) dict
+        +separate_related_reports(incident_id, related_id, actor, reason) dict
+    }
+
+    class AIPipeline {
+        +classify(ticket, is_sos) dict
+        +infer_urgency(text, category, current_urgency) dict
+        +haversine_m(lat1, lon1, lat2, lon2) float
+        +cluster(ticket, neighbours, radius_m, window_min) dict
+    }
+
+    class NotificationService {
+        +select_recipients(incident) list
+        +publish_assignment(incident, recipients) dict
+    }
+
+    class RoutingService {
+        +estimate_route(origin, destination, assignment_accepted) dict
+    }
+
+    class SecurityService {
+        +require_authenticated_actor(authorization) dict
+        +require_role(actor, required_role) void
+        +require_incident_access(actor, incident, action) void
+    }
+
+    IncidentWorkflow ..> StateStore : uses
+    IncidentWorkflow ..> Incident : orchestrates
+    IncidentWorkflow ..> AIPipeline : invokes async
+    IncidentWorkflow ..> NotificationService : triggers
+    IncidentWorkflow ..> RoutingService : queries after accept
+    IncidentWorkflow ..> SecurityService : enforces access
+
+    class VolunteerTaskGateway {
+        <<interface (Kotlin)>>
+        +fetchTasks(auth, onResult) void
+        +acceptAssignment(incidentId, auth, onResult) void
+        +rejectAssignment(incidentId, auth, onResult) void
+    }
+
+    class ApiClient {
+        <<class (Dart)>>
+        +createIncident(payload) Future
+        +sendSos(payload, idempotencyKey) Future
+        +fetchIncidents(auth) Future
+        +fetchIncident(ticketId, auth) Future
+        +estimateRoute(incidentId, lat, lng, auth) Future
+    }
+
+    VolunteerTaskGateway ..> IncidentWorkflow : REST API
+    ApiClient ..> IncidentWorkflow : REST API

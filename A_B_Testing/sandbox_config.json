@@ -1,0 +1,21 @@
+{
+  "backend_host": "127.0.0.1",
+  "backend_port": 8000,
+  "instances": {
+    "user_a": {
+      "label": "User A (Volunteer Sandbox)",
+      "port": 8080,
+      "instance": "user_a",
+      "suggested_email": "vol.a@commensys.local",
+      "widget_route": "/widget-home"
+    },
+    "user_b": {
+      "label": "User B (Peer User / Reporter / Volunteer)",
+      "port": 8082,
+      "instance": "user_b",
+      "suggested_email": "nadia.kusuma@commensys.local",
+      "widget_route": "/widget-home"
+    }
+  },
+  "admin_cli_note": "Admin Web CAD stays strictly separated on http://127.0.0.1:1880 via node tools/commencys_admin_cli.mjs"
+}

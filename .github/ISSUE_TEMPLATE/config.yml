@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/JoshRiang/-commencys/security/advisories/new
+    about: Do not report security issues in public issues. Use GitHub Security Advisories per SECURITY.md.

@@ -1,0 +1,68 @@
+/**
+ * Commensys Canonical Design Tokens (Generated from tokens.json)
+ * W3C DTCG Specification
+ */
+:root {
+  /* Canvas & Surfaces */
+  --commensys-bg-canvas: #F5F5F2;
+  --commensys-bg-surface: #FFFFFF;
+  --commensys-bg-subtle: #EAF1F8;
+
+  /* Header Ribbon */
+  --commensys-ribbon-bg: #A2C2E8;
+  --commensys-ribbon-border: #84A7CE;
+  --commensys-ribbon-text: #0F172A;
+
+  /* Ink & Typography */
+  --commensys-ink-primary: #202522;
+  --commensys-ink-secondary: #606963;
+  --commensys-ink-subtle: #94A3B8;
+
+  /* Borders */
+  --commensys-border-subtle: #E1E5E1;
+  --commensys-border-medium: #CBD5E1;
+  --commensys-border-card: #84A7CE;
+
+  /* Urgency Semantics (Accessible Contrast-Separated) */
+  --commensys-p1-fill: #B42318;
+  --commensys-p1-hover: #911C13;
+  --commensys-p1-text: #B42318;
+
+  --commensys-p2-fill: #EA580C;
+  --commensys-p2-text: #C2410C;
+
+  --commensys-p3-fill: #CA8A04;
+  --commensys-p3-text: #A16207;
+
+  --commensys-p4-fill: #2563EB;
+  --commensys-p4-text: #1D4ED8;
+
+  /* Geospatial Accuracy */
+  --commensys-acc-high-badge: #16A34A;
+  --commensys-acc-high-text: #15803D;
+  --commensys-acc-deg-badge: #CA8A04;
+  --commensys-acc-deg-text: #A16207;
+  --commensys-acc-crit-badge: #DC2626;
+  --commensys-acc-crit-text: #B42318;
+
+  /* Actions */
+  --commensys-action-primary: #0284C7;
+  --commensys-action-primary-hover: #0369A1;
+  --commensys-action-success: #16A34A;
+
+  /* Radii */
+  --commensys-radius-chip: 6px;
+  --commensys-radius-card: 10px;
+  --commensys-radius-modal: 16px;
+  --commensys-radius-pill: 9999px;
+
+  /* Elevations */
+  --commensys-elev-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --commensys-elev-tooltip: 0 10px 25px -5px rgba(0, 0, 0, 0.16), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --commensys-elev-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+
+  /* Font Families */
+  --commensys-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --commensys-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --commensys-font-mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

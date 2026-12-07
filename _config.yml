@@ -1,0 +1,59 @@
+# Commencys docs site — built by GitHub Pages (Actions deploy, see .github/workflows/pages.yml)
+title: Commencys
+description: Community Emergency Response Platform — one-tap SOS with GPS, incident reporting, geospatial alerts, and WebSocket coordination.
+url: https://joshriang.github.io
+baseurl: /commencys
+
+theme: jekyll-theme-cayman
+show_downloads: false
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-readme-index        # README.md files become directory indexes (repo root + docs/)
+  - jekyll-relative-links      # rewrite inter-page .md links to site permalinks
+  - jekyll-default-layout      # give layout-less pages the theme default layout
+  - jekyll-titles-from-headings # <title> from first heading when no front matter
+  - jekyll-optional-front-matter # render .md files even without front matter
+  - jekyll-github-metadata
+
+exclude:
+  - .github
+  - .local
+  - .pycache
+  - .venv
+  - .vscode
+  - android
+  - backend
+  - config
+  - lib
+  - test
+  - tools
+  - web
+  - DocsArchive
+  - vendor
+  - AGENTS.md
+  - CONSTRAINT.md
+  - DEPLOY_FLOW.md
+  - DESIGN.md
+  - OTHER_TECHNICAL1.md
+  - OTHER_TECHNICAL2.md
+  - compose.yaml
+  - Dockerfile
+  - pyproject.toml
+  - pytest.ini
+  - pubspec.yaml
+  - pubspec.lock
+  - analysis_options.yaml
+  - start_all_three_ports.bat
+  - start_all_three_ports.sh
+  - .pre-commit-config.yaml
+  - .gitleaksignore
+  - .editorconfig
+  - .gitattributes
+  - .python-version
+  - .nvmrc
+

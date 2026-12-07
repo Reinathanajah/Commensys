@@ -1,0 +1,7 @@
+# Allowlist strictly limited to verified synthetic test/CI fixtures in historical commits.
+# Never add real credentials, tokens, or production secrets here.
+b358317b5e85bfcfe064930dc698e0b8f6079843:.github/workflows/security_audit.yml:generic-api-key:121
+b358317b5e85bfcfe064930dc698e0b8f6079843:test/Test_Security_External/test_surface_and_health_leaks.py:generic-api-key:20
+9e1ceff0760954f956f3f37acb319671bb0677bb:test/Test_Backend_Core_Infra/backend/infra_health/test_neon_api_migration_and_schema_parity.py:generic-api-key:113
+c1ae43b584b612ab2ddfa7ebbd404cc6bd75d555:test/Test_Reporter/flutter/shell_ui/frontend_comprehensive_test.dart:generic-api-key:161
+8fb2130a01fa877bccccf2dd86baf772fb780cec:test/frontend_comprehensive_test.dart:generic-api-key:160

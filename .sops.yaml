@@ -1,0 +1,8 @@
+# SOPS + age encryption rules for Commensys non-code encrypted secret bundles.
+# Generate keypair: age-keygen -o ~/.config/sops/age/keys.txt
+# Replace placeholder age1... recipient with team ops public key(s) before committing encrypted bundles.
+creation_rules:
+  - path_regex: ^secrets/.*\.enc\.(yaml|yml|json|env)$
+    age: >-
+      age1replace0with0team0ops0age0public0key0before0encrypting0secrets
+
