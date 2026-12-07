@@ -1,5 +1,5 @@
 # Multi-stage reproducible Python 3.11 runtime for Commensys FastAPI core
-FROM python:3.11-slim AS builder
+FROM python:3.15-slim AS builder
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PYTHONDONTWRITEBYTECODE=1
@@ -11,7 +11,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY backend/requirements.lock ./backend/requirements.lock
 RUN pip install --no-cache-dir -r backend/requirements.lock
 
-FROM python:3.11-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
